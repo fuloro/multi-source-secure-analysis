@@ -1,0 +1,74 @@
+{
+  "definition": {
+    "name": "农田灌溉用水",
+    "object_label": "地块",
+    "group_label": "作物类别",
+    "groups": [
+      "水稻",
+      "蔬菜",
+      "玉米"
+    ],
+    "value_label": "单次用水量",
+    "unit": "立方米",
+    "precision": 1,
+    "maximum": "500",
+    "capacity": 8,
+    "metrics": [
+      "count",
+      "sum",
+      "avg"
+    ]
+  },
+  "owners": [
+    "合作社",
+    "灌区计量站"
+  ],
+  "mapping": [
+    {
+      "subject": "地块号",
+      "group": "种植类目"
+    },
+    {
+      "record": "抄表单号",
+      "subject": "灌溉地块",
+      "value": "用水量"
+    }
+  ],
+  "checks": [
+    {
+      "id": "agriculture-1",
+      "group": 2,
+      "metric": "count",
+      "threshold": "2",
+      "expected": true
+    },
+    {
+      "id": "agriculture-2",
+      "group": 2,
+      "metric": "avg",
+      "threshold": "0",
+      "expected": false
+    },
+    {
+      "id": "agriculture-3",
+      "group": 1,
+      "metric": "sum",
+      "threshold": "20.0",
+      "expected": false
+    },
+    {
+      "id": "agriculture-4",
+      "group": 1,
+      "metric": "avg",
+      "threshold": "9.9",
+      "expected": true
+    },
+    {
+      "id": "agriculture-5",
+      "group": 3,
+      "metric": "count",
+      "threshold": "1",
+      "expected": false
+    }
+  ]
+}

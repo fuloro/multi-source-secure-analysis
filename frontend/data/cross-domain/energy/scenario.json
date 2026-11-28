@@ -1,0 +1,74 @@
+{
+  "definition": {
+    "name": "充电站电量",
+    "object_label": "充电站",
+    "group_label": "站点类别",
+    "groups": [
+      "公交场站",
+      "园区",
+      "商业区"
+    ],
+    "value_label": "单次充电量",
+    "unit": "千瓦时",
+    "precision": 2,
+    "maximum": "500",
+    "capacity": 8,
+    "metrics": [
+      "count",
+      "sum",
+      "avg"
+    ]
+  },
+  "owners": [
+    "场站运营方",
+    "充电结算方"
+  ],
+  "mapping": [
+    {
+      "subject": "站点编号",
+      "group": "站点类别"
+    },
+    {
+      "record": "流水号",
+      "subject": "服务站号",
+      "value": "电量"
+    }
+  ],
+  "checks": [
+    {
+      "id": "energy-1",
+      "group": 1,
+      "metric": "avg",
+      "threshold": "7.50",
+      "expected": true
+    },
+    {
+      "id": "energy-2",
+      "group": 1,
+      "metric": "avg",
+      "threshold": "7.51",
+      "expected": false
+    },
+    {
+      "id": "energy-3",
+      "group": 2,
+      "metric": "sum",
+      "threshold": "21.00",
+      "expected": false
+    },
+    {
+      "id": "energy-4",
+      "group": 2,
+      "metric": "count",
+      "threshold": "3",
+      "expected": true
+    },
+    {
+      "id": "energy-5",
+      "group": 3,
+      "metric": "sum",
+      "threshold": "0",
+      "expected": false
+    }
+  ]
+}

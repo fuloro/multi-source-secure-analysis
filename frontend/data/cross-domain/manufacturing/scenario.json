@@ -1,0 +1,74 @@
+{
+  "definition": {
+    "name": "生产批次质检",
+    "object_label": "生产批次",
+    "group_label": "工艺路线",
+    "groups": [
+      "冲压",
+      "铸造",
+      "机加"
+    ],
+    "value_label": "抽检缺陷数",
+    "unit": "件",
+    "precision": 0,
+    "maximum": "100",
+    "capacity": 16,
+    "metrics": [
+      "count",
+      "sum",
+      "avg"
+    ]
+  },
+  "owners": [
+    "制造企业",
+    "质检机构"
+  ],
+  "mapping": [
+    {
+      "subject": "批号",
+      "group": "路线"
+    },
+    {
+      "record": "检验单",
+      "subject": "来源批号",
+      "value": "缺陷件数"
+    }
+  ],
+  "checks": [
+    {
+      "id": "manufacturing-1",
+      "group": 1,
+      "metric": "count",
+      "threshold": "16",
+      "expected": true
+    },
+    {
+      "id": "manufacturing-2",
+      "group": 1,
+      "metric": "sum",
+      "threshold": "120",
+      "expected": false
+    },
+    {
+      "id": "manufacturing-3",
+      "group": 1,
+      "metric": "avg",
+      "threshold": "7",
+      "expected": true
+    },
+    {
+      "id": "manufacturing-4",
+      "group": 1,
+      "metric": "avg",
+      "threshold": "8",
+      "expected": false
+    },
+    {
+      "id": "manufacturing-5",
+      "group": 2,
+      "metric": "count",
+      "threshold": "1",
+      "expected": false
+    }
+  ]
+}

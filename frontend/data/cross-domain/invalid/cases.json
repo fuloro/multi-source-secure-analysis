@@ -1,0 +1,37 @@
+[
+  {
+    "path": "invalid/duplicate_subject.csv",
+    "side": "a",
+    "reason": "机构 A 对象 ID 重复"
+  },
+  {
+    "path": "invalid/unknown_group.csv",
+    "side": "a",
+    "reason": "未公开的分组"
+  },
+  {
+    "path": "invalid/duplicate_record.csv",
+    "side": "b",
+    "reason": "机构 B 记录 ID 重复"
+  },
+  {
+    "path": "invalid/negative.csv",
+    "side": "b",
+    "reason": "指标为负数"
+  },
+  {
+    "path": "invalid/precision.csv",
+    "side": "b",
+    "reason": "学时超过一位小数"
+  },
+  {
+    "path": "invalid/above_limit.csv",
+    "side": "b",
+    "reason": "学时超过上限"
+  },
+  {
+    "path": "invalid/too_many.csv",
+    "side": "b",
+    "reason": "容量为 4 却提交 5 行"
+  }
+]

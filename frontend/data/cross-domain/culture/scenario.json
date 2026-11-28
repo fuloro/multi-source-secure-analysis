@@ -1,0 +1,74 @@
+{
+  "definition": {
+    "name": "馆际借阅时长",
+    "object_label": "馆藏",
+    "group_label": "馆藏类别",
+    "groups": [
+      "历史",
+      "科学",
+      "文学"
+    ],
+    "value_label": "借阅时长",
+    "unit": "天",
+    "precision": 0,
+    "maximum": "90",
+    "capacity": 8,
+    "metrics": [
+      "count",
+      "sum",
+      "avg"
+    ]
+  },
+  "owners": [
+    "图书馆联盟",
+    "借阅服务中心"
+  ],
+  "mapping": [
+    {
+      "subject": "馆藏编号",
+      "group": "书类"
+    },
+    {
+      "record": "归还单号",
+      "subject": "借出馆藏号",
+      "value": "借阅天数"
+    }
+  ],
+  "checks": [
+    {
+      "id": "culture-1",
+      "group": 3,
+      "metric": "avg",
+      "threshold": "4",
+      "expected": false
+    },
+    {
+      "id": "culture-2",
+      "group": 2,
+      "metric": "sum",
+      "threshold": "99",
+      "expected": true
+    },
+    {
+      "id": "culture-3",
+      "group": 3,
+      "metric": "count",
+      "threshold": "3",
+      "expected": true
+    },
+    {
+      "id": "culture-4",
+      "group": 1,
+      "metric": "sum",
+      "threshold": "0",
+      "expected": false
+    },
+    {
+      "id": "culture-5",
+      "group": 2,
+      "metric": "avg",
+      "threshold": "50",
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "definition": {
+    "name": "公共出行里程",
+    "object_label": "车辆",
+    "group_label": "车辆用途",
+    "groups": [
+      "接驳",
+      "巡检",
+      "配送"
+    ],
+    "value_label": "单程里程",
+    "unit": "公里",
+    "precision": 2,
+    "maximum": "600",
+    "capacity": 4,
+    "metrics": [
+      "count",
+      "sum",
+      "avg"
+    ]
+  },
+  "owners": [
+    "运营车队",
+    "行程平台"
+  ],
+  "mapping": [
+    {
+      "subject": "车队编号",
+      "group": "用途"
+    },
+    {
+      "record": "行程号",
+      "subject": "车辆代号",
+      "value": "里程"
+    }
+  ],
+  "checks": [
+    {
+      "id": "mobility-1",
+      "group": 1,
+      "metric": "sum",
+      "threshold": "0",
+      "expected": false
+    },
+    {
+      "id": "mobility-2",
+      "group": 1,
+      "metric": "avg",
+      "threshold": "0",
+      "expected": false
+    },
+    {
+      "id": "mobility-3",
+      "group": 2,
+      "metric": "count",
+      "threshold": "1",
+      "expected": false
+    },
+    {
+      "id": "mobility-4",
+      "group": 3,
+      "metric": "sum",
+      "threshold": "0",
+      "expected": false
+    }
+  ]
+}

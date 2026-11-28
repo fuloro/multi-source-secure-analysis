@@ -4,7 +4,7 @@
 
 本项目计划研究并实现安全连接（Join）与分组聚合（Group-By），将两者串联为联合分析流水线，再通过前端展示配置、运行结果与一致性验证结果。
 
-> 当前状态：已提交明文 Join、SPU Group-By 和合成数据联调；安全 Join 及完整安全流水线仍待实现。
+> 当前状态：已实现 SPU 三方安全 Join、Group-By 和网页检验控制台，支持邀请注册、分角色上传和自定义业务模板。六个新增领域的 29 项判断已通过本机三节点验证，物理三机验收待完成。
 
 ## 模块与分工
 
@@ -17,8 +17,8 @@
 
 ## 技术方向
 
-- 首先评估 SecretFlow / SPU，必要时对比 MP-SPDZ；最终选型以协议实现便利性、部署条件和前后端集成为依据。
-- 前端候选为 Streamlit 或 Gradio，待部署方式和后端接口明确后决定。
+- 计算后端采用 SPU 0.9.5 与三方 ABY3。
+- 网页采用 React 与 TypeScript，通过 FastAPI 连接协调服务与机构上传服务。
 - 明文参考计算与 MPC 计算必须明确区分；明文路径仅用于合成数据的开发验证与演示对照。
 - 当前已测试 WSL Python 3.11、SPU 0.9.5、三方半诚实 ABY3。
 
@@ -30,7 +30,7 @@
 参与方 B 的本地表 ─┘                                      ↓
                                                按约定向结果接收方恢复
                                                          ↓
-                                               前端展示最终聚合结果
+                                               网页展示最终阈值判断
 
 合成数据 → 明文 Join + Group-By → 与 MPC 最终结果对照
 ```
@@ -47,7 +47,9 @@ Join 到 Group-By 的中间结果应保持秘密共享状态。若实现需要�
 
 ## 如何开始
 
-从 [接口与运行说明](backend/integration/README.md) 开始。依赖清单位于 backend/groupby/requirements-py311-tested.txt。
+- [启动网页与演示](frontend/console/README.md) · [管理员启用注册](backend/console/ADMIN.md) · [三主机部署](backend/console/README.md)
+- [六领域模拟数据与测试流程](frontend/data/cross-domain/测试流程.md) · [29 项实测记录](frontend/data/cross-domain/本机测试记录.md)
+- [算法接口](backend/integration/README.md) · [参数化后端](backend/application/README.md)
 
 ## 论文与资料
 
@@ -56,5 +58,3 @@ Join 到 Group-By 的中间结果应保持秘密共享状态。若实现需要�
 ## 项目排期
 
 [四周实施计划与提交安排](docs/monthly-plan.md)：2026 年 10 月 30 日—11 月 26 日，包含 A/B/C/D 每周任务、具体提交日期、交接依赖和验收标准。
-
-排期文档已制定；整体架构实现和答辩手册制作仍属于后续工作。

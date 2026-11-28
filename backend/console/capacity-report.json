@@ -1,0 +1,368 @@
+{
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "cpu": "Intel(R) Core(TM) i7-14650HX",
+  "python": "3.11.18",
+  "spu": "0.9.5",
+  "runs": [
+    {
+      "capacity": 8,
+      "case": "empty",
+      "run": 1,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 4.126,
+      "peak_rank_mib": 272.9
+    },
+    {
+      "capacity": 8,
+      "case": "empty",
+      "run": 2,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 4.853,
+      "peak_rank_mib": 272.6
+    },
+    {
+      "capacity": 8,
+      "case": "empty",
+      "run": 3,
+      "pass_check": true,
+      "metric": "count",
+      "seconds": 3.538,
+      "peak_rank_mib": 272.2
+    },
+    {
+      "capacity": 8,
+      "case": "empty",
+      "run": 4,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 4.057,
+      "peak_rank_mib": 273.6
+    },
+    {
+      "capacity": 8,
+      "case": "empty",
+      "run": 5,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 5.348,
+      "peak_rank_mib": 273.9
+    },
+    {
+      "capacity": 8,
+      "case": "full",
+      "run": 1,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 5.115,
+      "peak_rank_mib": 274.9
+    },
+    {
+      "capacity": 8,
+      "case": "full",
+      "run": 2,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 3.586,
+      "peak_rank_mib": 273.2
+    },
+    {
+      "capacity": 8,
+      "case": "full",
+      "run": 3,
+      "pass_check": true,
+      "metric": "count",
+      "seconds": 3.733,
+      "peak_rank_mib": 271.0
+    },
+    {
+      "capacity": 8,
+      "case": "full",
+      "run": 4,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 5.244,
+      "peak_rank_mib": 274.1
+    },
+    {
+      "capacity": 8,
+      "case": "full",
+      "run": 5,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 3.799,
+      "peak_rank_mib": 273.6
+    },
+    {
+      "capacity": 8,
+      "case": "disjoint",
+      "run": 1,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 5.227,
+      "peak_rank_mib": 274.0
+    },
+    {
+      "capacity": 8,
+      "case": "disjoint",
+      "run": 2,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 3.699,
+      "peak_rank_mib": 273.3
+    },
+    {
+      "capacity": 8,
+      "case": "disjoint",
+      "run": 3,
+      "pass_check": true,
+      "metric": "count",
+      "seconds": 4.722,
+      "peak_rank_mib": 272.5
+    },
+    {
+      "capacity": 8,
+      "case": "disjoint",
+      "run": 4,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 5.145,
+      "peak_rank_mib": 274.1
+    },
+    {
+      "capacity": 8,
+      "case": "disjoint",
+      "run": 5,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 5.053,
+      "peak_rank_mib": 274.7
+    },
+    {
+      "capacity": 8,
+      "case": "high_match",
+      "run": 1,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 4.38,
+      "peak_rank_mib": 272.9
+    },
+    {
+      "capacity": 8,
+      "case": "high_match",
+      "run": 2,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 5.007,
+      "peak_rank_mib": 274.2
+    },
+    {
+      "capacity": 8,
+      "case": "high_match",
+      "run": 3,
+      "pass_check": true,
+      "metric": "count",
+      "seconds": 3.75,
+      "peak_rank_mib": 272.4
+    },
+    {
+      "capacity": 8,
+      "case": "high_match",
+      "run": 4,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 5.12,
+      "peak_rank_mib": 274.5
+    },
+    {
+      "capacity": 8,
+      "case": "high_match",
+      "run": 5,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 4.89,
+      "peak_rank_mib": 273.5
+    },
+    {
+      "capacity": 16,
+      "case": "empty",
+      "run": 1,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 4.538,
+      "peak_rank_mib": 278.8
+    },
+    {
+      "capacity": 16,
+      "case": "empty",
+      "run": 2,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 5.389,
+      "peak_rank_mib": 277.4
+    },
+    {
+      "capacity": 16,
+      "case": "empty",
+      "run": 3,
+      "pass_check": true,
+      "metric": "count",
+      "seconds": 4.808,
+      "peak_rank_mib": 277.9
+    },
+    {
+      "capacity": 16,
+      "case": "empty",
+      "run": 4,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 5.584,
+      "peak_rank_mib": 278.9
+    },
+    {
+      "capacity": 16,
+      "case": "empty",
+      "run": 5,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 5.606,
+      "peak_rank_mib": 278.0
+    },
+    {
+      "capacity": 16,
+      "case": "full",
+      "run": 1,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 4.552,
+      "peak_rank_mib": 278.3
+    },
+    {
+      "capacity": 16,
+      "case": "full",
+      "run": 2,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 4.146,
+      "peak_rank_mib": 277.1
+    },
+    {
+      "capacity": 16,
+      "case": "full",
+      "run": 3,
+      "pass_check": true,
+      "metric": "count",
+      "seconds": 4.28,
+      "peak_rank_mib": 277.1
+    },
+    {
+      "capacity": 16,
+      "case": "full",
+      "run": 4,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 4.42,
+      "peak_rank_mib": 276.9
+    },
+    {
+      "capacity": 16,
+      "case": "full",
+      "run": 5,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 5.23,
+      "peak_rank_mib": 276.9
+    },
+    {
+      "capacity": 16,
+      "case": "disjoint",
+      "run": 1,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 5.869,
+      "peak_rank_mib": 279.3
+    },
+    {
+      "capacity": 16,
+      "case": "disjoint",
+      "run": 2,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 4.301,
+      "peak_rank_mib": 277.0
+    },
+    {
+      "capacity": 16,
+      "case": "disjoint",
+      "run": 3,
+      "pass_check": true,
+      "metric": "count",
+      "seconds": 3.994,
+      "peak_rank_mib": 277.1
+    },
+    {
+      "capacity": 16,
+      "case": "disjoint",
+      "run": 4,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 4.74,
+      "peak_rank_mib": 277.9
+    },
+    {
+      "capacity": 16,
+      "case": "disjoint",
+      "run": 5,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 5.35,
+      "peak_rank_mib": 279.0
+    },
+    {
+      "capacity": 16,
+      "case": "high_match",
+      "run": 1,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 5.591,
+      "peak_rank_mib": 278.2
+    },
+    {
+      "capacity": 16,
+      "case": "high_match",
+      "run": 2,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 5.411,
+      "peak_rank_mib": 279.0
+    },
+    {
+      "capacity": 16,
+      "case": "high_match",
+      "run": 3,
+      "pass_check": true,
+      "metric": "count",
+      "seconds": 3.979,
+      "peak_rank_mib": 274.7
+    },
+    {
+      "capacity": 16,
+      "case": "high_match",
+      "run": 4,
+      "pass_check": true,
+      "metric": "avg",
+      "seconds": 4.307,
+      "peak_rank_mib": 278.3
+    },
+    {
+      "capacity": 16,
+      "case": "high_match",
+      "run": 5,
+      "pass_check": true,
+      "metric": "sum",
+      "seconds": 5.173,
+      "peak_rank_mib": 277.2
+    }
+  ]
+}

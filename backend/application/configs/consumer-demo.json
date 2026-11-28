@@ -1,0 +1,12 @@
+{
+  "scenario": "consumer_analysis",
+  "mode": "mpc_simulator",
+  "synthetic_only": true,
+  "left_path": "../../groupby/test/consumer_analysis/demo/owner_a/customer_profiles.csv",
+  "right_path": "../../groupby/test/consumer_analysis/demo/owner_b/purchase_records.csv",
+  "left_capacity": 4,
+  "right_capacity": 4,
+  "recipient": "analyst",
+  "compare_reference": true,
+  "aggregates": ["count", "sum", "mean"]
+}

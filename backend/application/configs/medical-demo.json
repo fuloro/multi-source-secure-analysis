@@ -1,0 +1,13 @@
+{
+  "scenario": "medical_insurance",
+  "mode": "mpc_simulator",
+  "synthetic_only": true,
+  "left_path": "../../groupby/test/medical_insurance/demo/owner_a/insured_members.csv",
+  "right_path": "../../groupby/test/medical_insurance/demo/owner_b/medical_settlements.csv",
+  "left_capacity": 4,
+  "right_capacity": 4,
+  "recipient": "analyst",
+  "compare_reference": true,
+  "allow_duplicate_left_ids": false,
+  "aggregates": ["count", "sum", "mean"]
+}

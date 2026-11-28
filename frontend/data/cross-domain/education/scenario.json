@@ -1,0 +1,74 @@
+{
+  "definition": {
+    "name": "继续教育学时",
+    "object_label": "学员",
+    "group_label": "课程方向",
+    "groups": [
+      "数字技能",
+      "语言",
+      "设计"
+    ],
+    "value_label": "学习时长",
+    "unit": "小时",
+    "precision": 1,
+    "maximum": "24",
+    "capacity": 4,
+    "metrics": [
+      "count",
+      "sum",
+      "avg"
+    ]
+  },
+  "owners": [
+    "培训中心",
+    "学习平台"
+  ],
+  "mapping": [
+    {
+      "subject": "学员编号",
+      "group": "方向"
+    },
+    {
+      "record": "签到号",
+      "subject": "学习账户",
+      "value": "本次学时"
+    }
+  ],
+  "checks": [
+    {
+      "id": "education-1",
+      "group": 1,
+      "metric": "count",
+      "threshold": "2",
+      "expected": true
+    },
+    {
+      "id": "education-2",
+      "group": 1,
+      "metric": "avg",
+      "threshold": "2.0",
+      "expected": false
+    },
+    {
+      "id": "education-3",
+      "group": 1,
+      "metric": "sum",
+      "threshold": "3.9",
+      "expected": true
+    },
+    {
+      "id": "education-4",
+      "group": 2,
+      "metric": "count",
+      "threshold": "1",
+      "expected": true
+    },
+    {
+      "id": "education-5",
+      "group": 3,
+      "metric": "avg",
+      "threshold": "0",
+      "expected": false
+    }
+  ]
+}

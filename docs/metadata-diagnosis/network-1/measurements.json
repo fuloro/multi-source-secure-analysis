@@ -1,0 +1,254 @@
+[
+  {
+    "executable_sha256": "cbb16cf3464dc933a526b66a7fae972b3270195b67c8440b71c18b93c7696e10",
+    "parties": [
+      {
+        "rank": 0,
+        "pid": 6315,
+        "input_share_bytes": [
+          100,
+          100,
+          10,
+          10
+        ],
+        "output_share_bytes": [
+          582,
+          150
+        ]
+      },
+      {
+        "rank": 1,
+        "pid": 6316,
+        "input_share_bytes": [
+          100,
+          100,
+          10,
+          10
+        ],
+        "output_share_bytes": [
+          582,
+          150
+        ]
+      },
+      {
+        "rank": 2,
+        "pid": 6317,
+        "input_share_bytes": [
+          100,
+          100,
+          10,
+          10
+        ],
+        "output_share_bytes": [
+          582,
+          150
+        ]
+      }
+    ],
+    "case": "zero",
+    "synthetic_actual_matches": 0,
+    "join_capacity": 9,
+    "group_membership_shape": [
+      9,
+      9
+    ],
+    "final_shapes": [
+      [
+        9,
+        4
+      ],
+      [
+        9
+      ]
+    ]
+  },
+  {
+    "executable_sha256": "cbb16cf3464dc933a526b66a7fae972b3270195b67c8440b71c18b93c7696e10",
+    "parties": [
+      {
+        "rank": 0,
+        "pid": 6485,
+        "input_share_bytes": [
+          100,
+          100,
+          10,
+          10
+        ],
+        "output_share_bytes": [
+          582,
+          150
+        ]
+      },
+      {
+        "rank": 1,
+        "pid": 6486,
+        "input_share_bytes": [
+          100,
+          100,
+          10,
+          10
+        ],
+        "output_share_bytes": [
+          582,
+          150
+        ]
+      },
+      {
+        "rank": 2,
+        "pid": 6487,
+        "input_share_bytes": [
+          100,
+          100,
+          10,
+          10
+        ],
+        "output_share_bytes": [
+          582,
+          150
+        ]
+      }
+    ],
+    "case": "three",
+    "synthetic_actual_matches": 3,
+    "join_capacity": 9,
+    "group_membership_shape": [
+      9,
+      9
+    ],
+    "final_shapes": [
+      [
+        9,
+        4
+      ],
+      [
+        9
+      ]
+    ]
+  },
+  {
+    "executable_sha256": "cbb16cf3464dc933a526b66a7fae972b3270195b67c8440b71c18b93c7696e10",
+    "parties": [
+      {
+        "rank": 0,
+        "pid": 6655,
+        "input_share_bytes": [
+          100,
+          100,
+          10,
+          10
+        ],
+        "output_share_bytes": [
+          582,
+          150
+        ]
+      },
+      {
+        "rank": 1,
+        "pid": 6656,
+        "input_share_bytes": [
+          100,
+          100,
+          10,
+          10
+        ],
+        "output_share_bytes": [
+          582,
+          150
+        ]
+      },
+      {
+        "rank": 2,
+        "pid": 6657,
+        "input_share_bytes": [
+          100,
+          100,
+          10,
+          10
+        ],
+        "output_share_bytes": [
+          582,
+          150
+        ]
+      }
+    ],
+    "case": "nine",
+    "synthetic_actual_matches": 9,
+    "join_capacity": 9,
+    "group_membership_shape": [
+      9,
+      9
+    ],
+    "final_shapes": [
+      [
+        9,
+        4
+      ],
+      [
+        9
+      ]
+    ]
+  },
+  {
+    "executable_sha256": "cbb16cf3464dc933a526b66a7fae972b3270195b67c8440b71c18b93c7696e10",
+    "parties": [
+      {
+        "rank": 0,
+        "pid": 6825,
+        "input_share_bytes": [
+          100,
+          100,
+          10,
+          10
+        ],
+        "output_share_bytes": [
+          582,
+          150
+        ]
+      },
+      {
+        "rank": 1,
+        "pid": 6826,
+        "input_share_bytes": [
+          100,
+          100,
+          10,
+          10
+        ],
+        "output_share_bytes": [
+          582,
+          150
+        ]
+      },
+      {
+        "rank": 2,
+        "pid": 6827,
+        "input_share_bytes": [
+          100,
+          100,
+          10,
+          10
+        ],
+        "output_share_bytes": [
+          582,
+          150
+        ]
+      }
+    ],
+    "case": "invalid",
+    "synthetic_actual_matches": 0,
+    "join_capacity": 9,
+    "group_membership_shape": [
+      9,
+      9
+    ],
+    "final_shapes": [
+      [
+        9,
+        4
+      ],
+      [
+        9
+      ]
+    ]
+  }
+]

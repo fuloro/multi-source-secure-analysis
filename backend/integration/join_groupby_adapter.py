@@ -1,6 +1,6 @@
-"""Synthetic-only integration of the submitted plaintext JOIN and SPU Group-by.
+"""B's synthetic acceptance harness for same-plan secure JOIN and SPU Group-by.
 
-The driver sees both CSVs and plaintext JOIN. This is NOT secure JOIN integration.
+The driver sees both CSVs; plaintext JOIN is only an independent test oracle.
 Run from WSL using the project's existing Python 3.11/SPU environment.
 """
 from pathlib import Path
@@ -22,6 +22,7 @@ def load_module(name, path):
     return module
 
 join_module = load_module('submitted_join', ROOT / 'backend/join/join_core.py')
+secure_join_module = load_module('submitted_secure_join', ROOT / 'backend/join/secure_join.py')
 # Reuse the submitted synthetic validator/oracle; this is not a production service.
 fixtures = load_module('submitted_fixtures', GROUP_ROOT / 'src/backend/groupby/experiments/test_scenarios.py')
 
@@ -58,13 +59,16 @@ def aggregate_kernel(keys, amounts, valid):
                           jnp.where(common.valid_out != 0, count, 1), common.valid_out)
 
 def secure_join_kernel(left_ids, left_groups, left_valid, right_ids, right_amounts, right_valid):
-    """REPLACEMENT POINT: JOIN owner implements this inside the same SPU plan.
-
-    Return JoinBatch with K=N*M secret slots, no reconstruction/host filtering.
-    match = left_valid[i] & right_valid[j] & (left_ids[i] == right_ids[j]).
-    Preserve each matching pair. No plaintext fallback is permitted.
-    """
-    raise NotImplementedError('Secure JOIN has not been delivered; use synthetic demo explicitly')
+    """Call the submitted secure JOIN kernel inside the SPU plan."""
+    batch = secure_join_module.secure_join_kernel(
+        left_ids,
+        left_groups,
+        left_valid,
+        right_ids,
+        right_amounts,
+        right_valid,
+    )
+    return JoinBatch(*batch)
 
 def secure_pipeline_kernel(*secret_inputs):
     batch = secure_join_kernel(*secret_inputs)
@@ -88,21 +92,111 @@ def plaintext_join_adapter(left, right, scenario, capacity):
         [r['total_expense_cent'] for r in joined] + [0]*padding,
         [1]*len(joined) + [0]*padding)))
 
+
+def build_secure_inputs(left, right, scenario, config):
+    """Build separately padded owner inputs; never perform a plaintext JOIN."""
+    _, _, subject, group, _, amount, _, _ = fixtures.SCHEMAS[scenario]
+
+    n = config['left_capacity']
+    m = config['right_capacity']
+
+    if len(left) > n or len(right) > m:
+        raise ValueError("Input rows exceed their public capacities")
+
+    left_ids = np.zeros(n, dtype=np.int32)
+    left_groups = np.zeros(n, dtype=np.int32)
+    left_valid = np.zeros(n, dtype=np.int32)
+
+    right_ids = np.zeros(m, dtype=np.int32)
+    right_amounts = np.zeros(m, dtype=np.int32)
+    right_valid = np.zeros(m, dtype=np.int32)
+
+    for i, row in enumerate(left):
+        left_ids[i] = row[subject]
+        left_groups[i] = row[group]
+        left_valid[i] = 1
+
+    for j, row in enumerate(right):
+        right_ids[j] = row[subject]
+        right_amounts[j] = row[amount]
+        right_valid[j] = 1
+
+    return (
+        left_ids,
+        left_groups,
+        left_valid,
+        right_ids,
+        right_amounts,
+        right_valid,
+    )
+
 class Runtime:
+    """Compile and execute the complete secure JOIN + Group-by pipeline."""
+
     def __init__(self):
         self.sim = Simulator.simple(3, spu.ProtocolKind.ABY3, spu.FieldType.FM64)
         self.cache = {}
 
-    def run(self, batch):
-        k = len(batch.valid)
-        if k not in self.cache:
-            dummy = tuple(np.zeros(k, np.int32) for _ in range(3))
-            executable, output = frontend.compile(frontend.Kind.JAX, aggregate_kernel, dummy,
-                {}, ['group_key','amount_cent','valid'], [spu.Visibility.VIS_SECRET]*3,
-                lambda flat: [f'out{i}' for i in range(len(flat))])
-            self.cache[k] = executable, jax.tree_util.tree_structure(output)
-        executable, tree = self.cache[k]
-        return jax.tree_util.tree_unflatten(tree, self.sim(executable, *batch))
+    def run(self, secret_inputs):
+        if len(secret_inputs) != 6:
+            raise ValueError("Expected exactly six secure JOIN input arrays")
+
+        arrays = tuple(np.asarray(x) for x in secret_inputs)
+
+        if any(x.ndim != 1 or x.dtype != np.int32 for x in arrays):
+            raise ValueError("All six inputs must be one-dimensional int32 arrays")
+
+        left_ids, left_groups, left_valid, right_ids, right_amounts, right_valid = arrays
+
+        n = len(left_ids)
+        m = len(right_ids)
+
+        if any(len(x) != n for x in arrays[:3]):
+            raise ValueError("The three left-side arrays must have the same length")
+
+        if any(len(x) != m for x in arrays[3:]):
+            raise ValueError("The three right-side arrays must have the same length")
+
+        cache_key = (n, m)
+
+        if cache_key not in self.cache:
+            dummy = (
+                np.zeros(n, dtype=np.int32),
+                np.zeros(n, dtype=np.int32),
+                np.zeros(n, dtype=np.int32),
+                np.zeros(m, dtype=np.int32),
+                np.zeros(m, dtype=np.int32),
+                np.zeros(m, dtype=np.int32),
+            )
+
+            input_names = [
+                "left_ids",
+                "left_groups",
+                "left_valid",
+                "right_ids",
+                "right_amounts",
+                "right_valid",
+            ]
+
+            executable, output = frontend.compile(
+                frontend.Kind.JAX,
+                secure_pipeline_kernel,
+                dummy,
+                {},
+                input_names,
+                [spu.Visibility.VIS_SECRET] * 6,
+                lambda flat: [f"out{i}" for i in range(len(flat))],
+            )
+
+            self.cache[cache_key] = (
+                executable,
+                jax.tree_util.tree_structure(output),
+            )
+
+        executable, tree = self.cache[cache_key]
+        flat_output = self.sim(executable, *arrays)
+
+        return jax.tree_util.tree_unflatten(tree, flat_output)
 
 def check_and_decode(output, groups, capacity):
     # Synthetic recipient only. Production must enforce designated-recipient release.
@@ -125,45 +219,132 @@ def main():
     parser.add_argument('--all', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+
     if not args.all and not args.scenario:
         parser.error('Choose --all or --scenario')
+
     runtime = Runtime()
     records = []
-    scenarios = fixtures.SCHEMAS if args.all else [args.scenario]
+    scenarios = [args.scenario] if args.scenario else fixtures.SCHEMAS
+
     for scenario in scenarios:
-        base = GROUP_ROOT/'test'/scenario
-        cases = fixtures.load_json(base/'reference_only/case_index.json')['cases'] if args.all else [dict(case=args.case)]
+        base = GROUP_ROOT / 'test' / scenario
+        cases = (
+            fixtures.load_json(base / 'reference_only/case_index.json')['cases']
+            if args.all else [dict(case=args.case)]
+        )
+
         for entry in cases:
-            folder = base/entry['case']
-            expected = fixtures.load_json(folder/'reference_only/expected.json')
-            result = dict(scenario=scenario, case=entry['case'], mpc_executed=False)
+            folder = base / entry['case']
+            expected = fixtures.load_json(
+                folder / 'reference_only/expected.json'
+            )
+            result = dict(
+                scenario=scenario,
+                case=entry['case'],
+                mpc_executed=False,
+            )
+
             try:
                 try:
-                    config,left,right = fixtures.validate_inputs(folder,scenario)
-                    status,code='SUCCESS',None
+                    config, left, right = fixtures.validate_inputs(
+                        folder, scenario
+                    )
+                    status, code = 'SUCCESS', None
                 except fixtures.Rejected as exc:
-                    status,code='REJECT',str(exc)
-                assert (status,code)==(expected['expected_status'],expected['error_code'])
-                result.update(status=status,error_code=code)
-                if status=='SUCCESS':
-                    capacity=config['left_capacity']*config['right_capacity']
-                    assert capacity*100_000_000 <= 2_147_483_647
-                    joined,batch=plaintext_join_adapter(left,right,scenario,capacity)
-                    groups=fixtures.oracle(joined)
-                    fixtures.check_reference_files(folder,scenario,expected,left,right,joined,groups)
-                    output=runtime.run(batch)
-                    result.update(mpc_executed=True,public_join_capacity=capacity,
-                                  rows=check_and_decode(output,groups,capacity))
-                result['passed']=True
+                    status, code = 'REJECT', str(exc)
+
+                assert (status, code) == (
+                    expected['expected_status'],
+                    expected['error_code'],
+                )
+                result.update(status=status, error_code=code)
+
+                if status == 'SUCCESS':
+                    left_capacity = config['left_capacity']
+                    right_capacity = config['right_capacity']
+                    capacity = left_capacity * right_capacity
+
+                    assert capacity * 100_000_000 <= 2_147_483_647
+
+                    # Plaintext JOIN is only an independent regression check.
+                    plaintext_join, _ = plaintext_join_adapter(
+                        left, right, scenario, capacity
+                    )
+
+                    # Independent reference is used only as the test oracle.
+                    reference_join = fixtures.reference_join(
+                        left, right, scenario
+                    )
+                    assert plaintext_join == reference_join
+
+                    groups = fixtures.oracle(reference_join)
+                    fixtures.check_reference_files(
+                        folder,
+                        scenario,
+                        expected,
+                        left,
+                        right,
+                        reference_join,
+                        groups,
+                    )
+
+                    # MPC inputs come directly from the two original tables.
+                    secret_inputs = build_secure_inputs(
+                        left, right, scenario, config
+                    )
+
+                    output = runtime.run(secret_inputs)
+
+                    result.update(
+                        mpc_executed=True,
+                        public_join_capacity=capacity,
+                        left_capacity=left_capacity,
+                        right_capacity=right_capacity,
+                        rows=check_and_decode(
+                            output, groups, capacity
+                        ),
+                    )
+
+                result['passed'] = True
+
             except Exception as exc:
-                result.update(passed=False,error=f'{type(exc).__name__}: {exc}')
+                result.update(
+                    passed=False,
+                    error=f'{type(exc).__name__}: {exc}',
+                )
+
             records.append(result)
-            print(scenario,entry['case'],'PASS' if result['passed'] else 'FAIL',flush=True)
-    report=dict(mode='SYNTHETIC_PLAINTEXT_JOIN_THEN_SPU_GROUPBY',secure_join_implemented=False,
-                total=len(records),passed=sum(r['passed'] for r in records),cases=records)
-    args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    return 0 if report['total']==report['passed'] else 1
+            print(
+                scenario,
+                entry['case'],
+                'PASS' if result['passed'] else 'FAIL',
+                flush=True,
+            )
+
+    report = dict(
+        mode='SYNTHETIC_ABY3_SECURE_JOIN_THEN_GROUPBY',
+        secure_join_implemented=True,
+        production_ready=False,
+        execution_backend='3-party ABY3 SPU simulator',
+        note=(
+            'Synthetic-only validation. Plaintext JOIN is used only as an '
+            'independent regression check; MPC inputs are the six separately '
+            'padded source-table arrays. Simulator outputs are reconstructed '
+            'for test validation. This is not a production deployment.'
+        ),
+        total=len(records),
+        passed=sum(r['passed'] for r in records),
+        cases=records,
+    )
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + '\n',
+        encoding='utf-8',
+    )
+
+    return 0 if report['total'] == report['passed'] else 1
 
 if __name__=='__main__':
     sys.exit(main())
